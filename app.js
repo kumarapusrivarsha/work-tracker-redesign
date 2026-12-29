@@ -1,6 +1,3 @@
-// Renders the "All work" page from data/work-items.json.
-// This is the starting point of the assignment: change anything you like.
-
 const STATUS_LABELS = {
   todo: "To do",
   in_progress: "In progress",
@@ -46,7 +43,34 @@ async function main() {
   document.getElementById("client-links").innerHTML = clients
     .map((c) => `<a class="nav-link" href="#">${escapeHtml(c)}</a>`)
     .join("");
-  document.getElementById("rows").innerHTML = items.map((item) => renderRow(item, today)).join("");
+
+  const open = items.filter((i) => i.status !== "done");
+  const groups = {
+    "Late": open.filter((i) => i.due < today),
+    "Blocked": open.filter((i) => i.status === "blocked"),
+    "Due today": open.filter((i) => i.due === today),
+  };
+  let selected = null;
+
+  function render() {
+    document.getElementById("cards").innerHTML = Object.entries(groups)
+      .map(([name, list]) => `
+        <button class="card ${selected === name ? "is-selected" : ""}" data-name="${name}">
+          <strong>${list.length}</strong> ${name}
+        </button>`)
+      .join("");
+    const shown = selected ? groups[selected] : items;
+    document.getElementById("rows").innerHTML = shown.map((i) => renderRow(i, today)).join("");
+  }
+
+  document.getElementById("cards").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    selected = selected === card.dataset.name ? null : card.dataset.name;
+    render();
+  });
+
+  render();
 }
 
 main();
