@@ -17,6 +17,23 @@ function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
+function statusBoardItem(item, today) {
+  const overdue = item.status !== "done" && item.due < today;
+  return `
+    <article class="status-item">
+      <div class="status-item-top">
+        <span class="id">${escapeHtml(item.id)}</span>
+        <span class="due ${overdue ? "is-overdue" : ""}">${formatDue(item.due)}</span>
+      </div>
+      <h3>${escapeHtml(item.title)}</h3>
+      <p>${escapeHtml(item.client)} · ${escapeHtml(item.brand)}</p>
+      <div class="status-item-meta">
+        <span class="priority ${item.priority}">${escapeHtml(item.priority)}</span>
+        <span>${item.owners.map(escapeHtml).join(" · ")}</span>
+      </div>
+    </article>`;
+}
+
 function renderRow(item, today) {
   const done = item.status === "done";
   const overdue = !done && item.due < today;
@@ -102,6 +119,28 @@ async function main() {
     document.getElementById("result-count").textContent =
       `${shown.length} of ${items.length} items${selected ? ` · ${selected}` : ""}`;
     document.getElementById("show-all").hidden = selected === null;
+    const board = document.getElementById("status-board");
+    const tableWrap = document.getElementById("table-wrap");
+    board.hidden = selected === null;
+    tableWrap.hidden = selected !== null;
+    if (selected) {
+      const statuses = ["todo", "in_progress", "client_review", "blocked", "done"];
+      board.innerHTML = statuses.map((status) => {
+        const statusItems = shown.filter((item) => item.status === status);
+        return `
+          <section class="status-grid status-${status}" aria-labelledby="grid-${status}">
+            <span id="grid-${status}" hidden>${STATUS_LABELS[status]}</span>
+            <header>
+              <span class="status ${status}">${STATUS_LABELS[status]}</span>
+              <strong>${statusItems.length}</strong>
+            </header>
+            <div class="status-grid-items">
+              ${statusItems.map((item) => statusBoardItem(item, today)).join("") ||
+                `<div class="status-grid-empty">No ${STATUS_LABELS[status].toLowerCase()} work in this view.</div>`}
+            </div>
+          </section>`;
+      }).join("");
+    }
   }
 
   document.getElementById("cards").addEventListener("click", (e) => {
