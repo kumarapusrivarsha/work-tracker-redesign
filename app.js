@@ -22,15 +22,15 @@ function renderRow(item, today) {
   const overdue = !done && item.due < today;
   return `
     <tr class="${done ? "is-done" : ""}">
-      <td class="id" data-label="ID">${escapeHtml(item.id)}</td>
-      <td class="title">${escapeHtml(item.title)}</td>
-      <td class="client" data-label="Client">${escapeHtml(item.client)}</td>
-      <td class="brand-cell" data-label="Brand">${escapeHtml(item.brand)}</td>
-      <td class="type" data-label="Type">${escapeHtml(item.type)}</td>
+      <td class="id" data-label="ID"><span class="cell-text">${escapeHtml(item.id)}</span></td>
+      <td class="title"><span class="cell-text">${escapeHtml(item.title)}</span></td>
+      <td class="client" data-label="Client"><span class="cell-text">${escapeHtml(item.client)}</span></td>
+      <td class="brand-cell" data-label="Brand"><span class="cell-text">${escapeHtml(item.brand)}</span></td>
+      <td class="type" data-label="Type"><span class="cell-text">${escapeHtml(item.type)}</span></td>
       <td class="status-cell" data-label="Status"><span class="status ${item.status}">${STATUS_LABELS[item.status]}</span></td>
       <td class="priority-cell" data-label="Priority"><span class="priority ${item.priority}">${escapeHtml(item.priority)}</span></td>
-      <td class="owners" data-label="Owners">${item.owners.map(escapeHtml).join(" · ")}</td>
-      <td class="due ${overdue ? "is-overdue" : ""}" data-label="Due">${formatDue(item.due)}</td>
+      <td class="owners" data-label="Owners"><span class="cell-text">${item.owners.map(escapeHtml).join(" · ")}</span></td>
+      <td class="due ${overdue ? "is-overdue" : ""}" data-label="Due"><span class="cell-text">${formatDue(item.due)}</span></td>
     </tr>`;
 }
 
