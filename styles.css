@@ -80,6 +80,26 @@ h1 {
   font: italic 16px var(--serif);
   color: var(--ink-soft);
 }
+.state-switcher {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: -8px 0 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.state-switcher a { color: var(--ink); }
+.attention {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 18px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+.attention h2 {
+  margin: 6px 0 0;
+  font: 400 24px/1.1 var(--serif);
+}
 .page-head {
   border-bottom: 3px double var(--rule);
   margin-bottom: 18px;
@@ -187,6 +207,7 @@ h1 {
   display: block;
   font: 32px var(--serif);
 }
+.card span { display: block; margin-top: 3px; }
 
 .card[data-name="Blocked"] {
   border-left-color: var(--accent);
@@ -200,6 +221,49 @@ h1 {
   background: var(--page);
   border-color: var(--ink);
 }
+.filters {
+  display: grid;
+  grid-template-columns: minmax(160px, 2fr) repeat(3, minmax(130px, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+  padding: 14px;
+  background: var(--sidebar);
+  border: 1px solid var(--rule);
+  margin-bottom: 12px;
+}
+.filters label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.filters input, .filters select, #clear-filters, #show-all {
+  min-height: 36px;
+  border: 1px solid var(--rule);
+  background: var(--page);
+  color: var(--ink);
+  padding: 7px 9px;
+  font: 13px var(--sans);
+}
+#clear-filters, #show-all { cursor: pointer; }
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 38px;
+}
+.results-bar p { margin: 0; color: var(--muted); }
+.empty-state {
+  display: grid;
+  gap: 4px;
+  padding: 28px 0;
+  text-align: center;
+  color: var(--muted);
+}
+.empty-state strong { color: var(--ink); font: 22px var(--serif); }
+.table-wrap { overflow-x: auto; }
 
 
 /* Mobile Responsive Design */
@@ -212,6 +276,11 @@ h1 {
   h1 { font-size: 32px; }
   .cards { gap: 8px; }
   .card { min-width: 0; padding: 10px; }
+  .attention { display: block; }
+  .attention h2 { margin-bottom: 14px; }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .filters label:first-child { grid-column: 1 / -1; }
+  #clear-filters { grid-column: 1 / -1; }
 
   .work-table, .work-table tbody { display: block; }
   .work-table thead { display: none; }
@@ -244,4 +313,3 @@ h1 {
     --overdue: #ff7a6b;
   }
 }
-.states a { color: var(--ink); }

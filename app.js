@@ -36,44 +36,93 @@ function renderRow(item, today) {
 
 async function main() {
   const res = await fetch("data/work-items.json");
-const data = await res.json();
-const today = data.today;
-const state = new URLSearchParams(location.search).get("state");
-let items = data.items;
-if (state === "empty") items = [];
-if (state === "5x") items = Array(5).fill(data.items).flat();
+  if (!res.ok) throw new Error(`Could not load work data (${res.status})`);
+  const data = await res.json();
+  const today = data.today;
+  const state = new URLSearchParams(location.search).get("state");
+  let items = data.items;
+  if (state === "empty") items = [];
+  if (state === "5x") {
+    items = Array.from({ length: 5 }, (_, copy) =>
+      data.items.map((item) => ({ ...item, id: `${item.id}-${copy + 1}` }))
+    ).flat();
+  }
 
-  const clients = [...new Set(items.map((i) => i.client))];
-  document.getElementById("subtitle").textContent = `${items.length} items across ${clients.length} clients`;
-  document.getElementById("client-links").innerHTML = clients
-    .map((c) => `<a class="nav-link" href="#">${escapeHtml(c)}</a>`)
+  const clients = [...new Set(data.items.map((i) => i.client))].sort();
+  const activeClients = [...new Set(items.map((i) => i.client))];
+  document.getElementById("subtitle").textContent = `${items.length} items across ${activeClients.length} clients`;
+  document.getElementById("client-filter").innerHTML =
+    `<option value="">All clients</option>` +
+    clients
+    .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
     .join("");
 
-  const open = items.filter((i) => i.status !== "done");
-  const groups = {
-    "Late": open.filter((i) => i.due < today),
-    "Blocked": open.filter((i) => i.status === "blocked"),
-    "Due today": open.filter((i) => i.due === today),
-  };
   let selected = null;
 
+  function filteredItems() {
+    const search = document.getElementById("search").value.trim().toLowerCase();
+    const client = document.getElementById("client-filter").value;
+    const status = document.getElementById("status-filter").value;
+    const priority = document.getElementById("priority-filter").value;
+    return items.filter((item) => {
+      const matchesSearch = !search || item.title.toLowerCase().includes(search) || item.id.toLowerCase().includes(search);
+      return matchesSearch &&
+        (!client || item.client === client) &&
+        (!status || item.status === status) &&
+        (!priority || item.priority === priority);
+    });
+  }
+
   function render() {
-    document.getElementById("cards").innerHTML = Object.entries(groups)
+    const base = filteredItems();
+    const open = base.filter((i) => i.status !== "done");
+    const visibleGroups = {
+      "Late": open.filter((i) => i.due < today),
+      "Blocked": open.filter((i) => i.status === "blocked"),
+      "Due today": open.filter((i) => i.due === today),
+    };
+    document.getElementById("cards").innerHTML = Object.entries(visibleGroups)
       .map(([name, list]) => `
         <button class="card ${selected === name ? "is-selected" : ""}" data-name="${name}">
-          <strong>${list.length}</strong> ${name}
+          <strong>${list.length}</strong>
+          <span>${name}</span>
         </button>`)
       .join("");
-    const shown = selected ? groups[selected] : items;
+    const shown = selected ? visibleGroups[selected] : base;
+    const emptyMessage = items.length === 0
+      ? `<strong>No work data</strong><span>The empty demo has no jobs to show.</span>`
+      : `<strong>No work matches</strong><span>Try clearing filters or choose another demo state.</span>`;
     document.getElementById("rows").innerHTML =
   shown.map((i) => renderRow(i, today)).join("") ||
-  `<tr><td colspan="9">No work here. New jobs will show up in this list.</td></tr>`;
+  `<tr><td colspan="9"><div class="empty-state">${emptyMessage}</div></td></tr>`;
+    document.getElementById("result-count").textContent =
+      `${shown.length} of ${items.length} items${selected ? ` · ${selected}` : ""}`;
+    document.getElementById("show-all").hidden = selected === null;
   }
 
   document.getElementById("cards").addEventListener("click", (e) => {
     const card = e.target.closest(".card");
     if (!card) return;
     selected = selected === card.dataset.name ? null : card.dataset.name;
+    render();
+  });
+
+  ["search", "client-filter", "status-filter", "priority-filter"].forEach((id) =>
+    document.getElementById(id).addEventListener(id === "search" ? "input" : "change", () => {
+      selected = null;
+      render();
+    })
+  );
+  document.getElementById("clear-filters").addEventListener("click", () => {
+    document.getElementById("search").value = "";
+    document.getElementById("client-filter").value = "";
+    document.getElementById("status-filter").value = "";
+    document.getElementById("priority-filter").value = "";
+    selected = null;
+    render();
+  });
+  document.getElementById("show-all").addEventListener("click", () => {
+    selected = null;
     render();
   });
 
