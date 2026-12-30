@@ -33,6 +33,12 @@
       <p class="subtitle" id="subtitle"></p>
       <div class="today-badge" id="today-badge" aria-label="Current work date"></div>
     </header>
+    <div class="morning-pulse" aria-label="Morning work pulse">
+      <span class="pulse-dot"></span>
+      <span class="pulse-label">Morning pulse</span>
+      <span id="pulse-summary"></span>
+      <span class="pulse-key">Late <i></i> Blocked <i></i> Due today</span>
+    </div>
     <div class="state-switcher" aria-label="Demo states">
       <span>Demo:</span>
       <a href="?">Normal</a>
@@ -66,6 +72,12 @@
       </select></label>
       <button id="clear-filters" type="button">Clear filters</button>
     </section>
+    <div class="mobile-dock" aria-label="Quick filters">
+      <button type="button" data-dock="Late">Late</button>
+      <button type="button" data-dock="Blocked">Blocked</button>
+      <button type="button" data-dock="Due today">Today</button>
+      <button type="button" data-dock="All" class="is-active">All</button>
+    </div>
     <div class="results-bar">
       <p id="result-count" aria-live="polite"></p>
       <button id="show-all" type="button" hidden>Show all work</button>

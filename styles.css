@@ -123,6 +123,46 @@ h1 {
   font-size: 12px;
 }
 .state-switcher a { color: var(--ink); }
+.morning-pulse {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 18px;
+  padding: 9px 12px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  background: rgba(235, 231, 217, .72);
+  color: var(--ink-soft);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(184, 116, 47, .12);
+}
+.pulse-label {
+  color: var(--ink);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.pulse-key {
+  margin-left: auto;
+  color: var(--muted);
+}
+.pulse-key i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 5px 0 2px;
+  border-radius: 50%;
+  background: var(--overdue);
+}
+.pulse-key i:nth-of-type(2) { background: var(--accent); }
+.pulse-key i:nth-of-type(3) { background: var(--ink); }
 .attention {
   display: grid;
   grid-template-columns: 180px 1fr;
@@ -132,6 +172,8 @@ h1 {
   padding: 18px;
   background: linear-gradient(135deg, rgba(184, 116, 47, .07), transparent 55%);
   border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: 0 12px 35px rgba(35, 33, 28, .06);
 }
 .attention h2 {
   margin: 6px 0 0;
@@ -258,8 +300,21 @@ h1 {
   border: 1px solid var(--rule);
   border-left: 4px solid var(--overdue);
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
   box-shadow: 0 4px 14px rgba(35, 33, 28, .04);
   transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -24px;
+  width: 68px;
+  height: 68px;
+  border: 1px solid currentColor;
+  opacity: .08;
+  transform: rotate(45deg);
 }
 .card:hover {
   transform: translateY(-2px);
@@ -274,6 +329,16 @@ h1 {
 .card[data-name="Blocked"] strong { color: var(--accent); }
 .card[data-name="Due today"] strong { color: var(--ink); }
 .card span { display: block; margin-top: 3px; }
+.card span::after {
+  content: " →";
+  opacity: 0;
+  transition: opacity .16s ease, transform .16s ease;
+  transform: translateX(-4px);
+}
+.card:hover span::after, .card.is-selected span::after {
+  opacity: 1;
+  transform: translateX(0);
+}
 
 .card[data-name="Blocked"] {
   border-left-color: var(--accent);
@@ -344,6 +409,7 @@ h1 {
 }
 .empty-state strong { color: var(--ink); font: 22px var(--serif); }
 .table-wrap { overflow-x: auto; }
+.mobile-dock { display: none; }
 
 
 /* Mobile Responsive Design */
@@ -363,6 +429,11 @@ h1 {
   .card { min-width: 0; padding: 10px; }
   .attention { display: block; padding: 14px; }
   .attention h2 { margin-bottom: 14px; }
+  .morning-pulse {
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+  .pulse-key { display: none; }
   .filters { grid-template-columns: 1fr 1fr; }
   .filters label:first-child { grid-column: 1 / -1; }
   #clear-filters { grid-column: 1 / -1; }
@@ -403,6 +474,35 @@ h1 {
   .work-table td.status-cell, .work-table td.priority-cell {
     min-width: 72px;
   }
+  .mobile-dock {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: rgba(235, 231, 217, .94);
+    box-shadow: 0 12px 30px rgba(35, 33, 28, .18);
+    backdrop-filter: blur(10px);
+  }
+  .mobile-dock button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink-soft);
+    font: 500 11px var(--sans);
+  }
+  .mobile-dock button.is-active {
+    background: var(--ink);
+    color: var(--page);
+  }
+  body { padding-bottom: 78px; }
   .card, #clear-filters, #show-all {
     min-height: 44px;
   }
@@ -434,5 +534,8 @@ h1 {
     --accent: #e09a52;
     --done: #8fb377;
     --overdue: #ff7a6b;
+  }
+  .morning-pulse, .mobile-dock {
+    background: rgba(35, 34, 30, .94);
   }
 }
