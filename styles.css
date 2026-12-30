@@ -132,6 +132,17 @@ body[data-preset="neon"] {
   --done: #3cff8f;
   --overdue: #ff4d8d;
 }
+body.creative-neon {
+  --page: #090b10;
+  --sidebar: #121721;
+  --rule: #263348;
+  --ink: #edfaff;
+  --ink-soft: #9bb8c5;
+  --muted: #668390;
+  --accent: #21d4fd;
+  --done: #3cff8f;
+  --overdue: #ff4d8d;
+}
 
 body.creative-glow .attention,
 body.creative-glow .card:hover,
