@@ -14,9 +14,31 @@
   --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
+body.creative-floating.demo-5x .status-item span:hover,
+body.creative-floating.demo-5x .status-grid > header span:hover,
+body.creative-floating.demo-5x .status-item span:focus-visible,
+body.creative-floating.demo-5x .status-grid > header span:focus-visible {
+  transform: none;
+  text-shadow: none;
+}
 body > aside, body > main {
   position: relative;
   z-index: 1;
+}
+
+body.demo-5x .status-grid:hover,
+body.demo-5x .status-grid:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(35, 33, 28, .12), 0 0 18px rgba(184, 116, 47, .08);
+}
+body.demo-5x .status-board:has(.status-grid:hover) .status-grid:not(:hover) {
+  opacity: .82;
+  filter: none;
+  transform: none;
+}
+body.demo-5x .status-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(35, 33, 28, .09);
 }
 
 .creativity-trigger {
@@ -170,6 +192,56 @@ body.creative-particles #particle-layer i {
   opacity: .18;
   animation: particle-drift 8s ease-in-out infinite alternate;
   animation-delay: calc(var(--i) * -0.45s);
+}
+body.demo-5x span:hover,
+body.demo-5x strong:hover,
+body.demo-5x button:hover,
+body.demo-5x .work-table td:hover .cell-text,
+body.demo-5x .work-table td:focus-within .cell-text {
+  transform: none;
+  text-shadow: none;
+}
+body.demo-5x .status-grid:hover,
+body.demo-5x .status-grid:focus-visible,
+body.demo-5x .status-item:hover,
+body.demo-5x .status-grid:hover > header .status,
+body.demo-5x .status-grid:focus-visible > header .status {
+  transform: none;
+}
+body.demo-5x .status-grid,
+body.demo-5x .status-item,
+body.demo-5x .status-grid > header .status {
+  transition: none;
+}
+body.demo-5x .status-grid::before,
+body.demo-5x .status-grid::after,
+body.demo-5x #particle-layer i {
+  animation: none;
+  transition: none;
+}
+body.demo-5x .status-grid::before {
+  display: none;
+}
+body.demo-5x .status-grid::after {
+  opacity: .35;
+  transform: none;
+}
+body.demo-5x .status-board:has(.status-grid:hover) .status-grid:not(:hover) {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+body.demo-5x .status-grid:hover {
+  box-shadow: 0 18px 38px rgba(35, 33, 28, .15), 0 0 24px rgba(184, 116, 47, .12);
+}
+body.demo-5x .status-grid:hover,
+body.demo-5x .status-grid:focus-visible {
+  transform: none;
+  outline-offset: 2px;
+}
+body.demo-5x .status-item:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px rgba(35, 33, 28, .10);
 }
 @keyframes particle-drift {
   to { transform: translate(18px, -28px) scale(1.8); opacity: .05; }
@@ -641,20 +713,19 @@ body.creative-floating .work-table td:focus-within .cell-text {
 }
 .status-grid:hover {
   z-index: 3;
-  transform: translateY(-10px) rotateX(2deg) rotateY(-1deg) scale(1.015);
+  transform: translateY(-8px);
   box-shadow: 0 22px 45px rgba(35, 33, 28, .16), 0 0 26px rgba(184, 116, 47, .12);
 }
 .status-grid:focus-visible {
   z-index: 3;
   outline: 3px solid var(--accent);
   outline-offset: 4px;
-  transform: translateY(-8px) scale(1.01);
+  transform: translateY(-8px);
   box-shadow: 0 22px 45px rgba(35, 33, 28, .16), 0 0 26px rgba(184, 116, 47, .12);
 }
 .status-board:has(.status-grid:hover) .status-grid:not(:hover) {
   opacity: .68;
   filter: saturate(.72) blur(.25px);
-  transform: scale(.985);
 }
 .status-grid::after {
   content: "";
@@ -759,7 +830,7 @@ body.creative-floating .work-table td:focus-within .cell-text {
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .status-item:hover {
-  transform: translateY(-5px) rotate(-.35deg);
+  transform: translateY(-3px);
   border-color: var(--accent);
   box-shadow: 0 12px 24px rgba(35, 33, 28, .12);
 }

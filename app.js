@@ -57,6 +57,8 @@ async function main() {
   const data = await res.json();
   const today = data.today;
   const state = new URLSearchParams(location.search).get("state");
+  document.body.classList.toggle("demo-5x", state === "5x");
+  document.body.classList.toggle("demo-5x", state === "5x");
   let items = data.items;
   if (state === "empty") items = [];
   if (state === "5x") {
