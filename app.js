@@ -128,7 +128,7 @@ async function main() {
       board.innerHTML = statuses.map((status) => {
         const statusItems = shown.filter((item) => item.status === status);
         return `
-          <section class="status-grid status-${status}" aria-labelledby="grid-${status}">
+          <section class="status-grid status-${status}" aria-labelledby="grid-${status}" tabindex="0">
             <span id="grid-${status}" hidden>${STATUS_LABELS[status]}</span>
             <header>
               <span class="status ${status}">${STATUS_LABELS[status]}</span>
