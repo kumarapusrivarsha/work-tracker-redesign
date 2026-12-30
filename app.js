@@ -121,9 +121,13 @@ async function main() {
     document.getElementById("show-all").hidden = selected === null;
     const board = document.getElementById("status-board");
     const tableWrap = document.getElementById("table-wrap");
-    const clientSelected = document.getElementById("client-filter").value !== "";
     const normalDemo = state === null || state === "normal";
-    const boardMode = selected !== null || (!normalDemo && clientSelected);
+    const filterActive =
+      document.getElementById("search").value.trim() !== "" ||
+      document.getElementById("client-filter").value !== "" ||
+      document.getElementById("status-filter").value !== "" ||
+      document.getElementById("priority-filter").value !== "";
+    const boardMode = selected !== null || normalDemo || filterActive;
     board.hidden = !boardMode;
     tableWrap.hidden = boardMode;
     if (boardMode) {
