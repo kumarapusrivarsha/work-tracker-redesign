@@ -686,6 +686,54 @@ body.creative-floating .work-table td:focus-within .cell-text {
   background: var(--sidebar);
   font-size: 11px;
 }
+.status-grid > header .status {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(184, 116, 47, .12);
+  font-weight: 600;
+  letter-spacing: .09em;
+  box-shadow: inset 0 0 0 1px rgba(184, 116, 47, .18);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.status-grid > header .status::before {
+  width: 8px;
+  height: 8px;
+}
+.status-grid.status-todo > header .status {
+  background: rgba(138, 133, 120, .14);
+  box-shadow: inset 0 0 0 1px rgba(138, 133, 120, .22);
+}
+.status-grid.status-in_progress > header .status {
+  background: rgba(184, 116, 47, .18);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(184, 116, 47, .32), 0 0 18px rgba(184, 116, 47, .12);
+}
+.status-grid.status-client_review > header .status {
+  background: rgba(87, 83, 74, .13);
+  color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px rgba(87, 83, 74, .22);
+}
+.status-grid.status-blocked > header .status {
+  background: rgba(192, 57, 43, .12);
+  color: var(--overdue);
+  box-shadow: inset 0 0 0 1px rgba(192, 57, 43, .24), 0 0 18px rgba(192, 57, 43, .08);
+}
+.status-grid.status-done > header .status {
+  background: rgba(95, 122, 76, .14);
+  color: var(--done);
+  box-shadow: inset 0 0 0 1px rgba(95, 122, 76, .24);
+}
+.status-grid:hover > header .status,
+.status-grid:focus-visible > header .status {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: inset 0 0 0 1px currentColor, 0 7px 18px rgba(35, 33, 28, .14);
+}
+.status-grid.status-in_progress:hover > header .status,
+.status-grid.status-in_progress:focus-visible > header .status {
+  background: var(--accent);
+  color: var(--page);
+  box-shadow: 0 0 22px rgba(184, 116, 47, .38);
+}
 .status-grid-items {
   display: grid;
   gap: 8px;
