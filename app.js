@@ -143,6 +143,80 @@ async function main() {
   render();
 }
 
+function setupCreativity() {
+  const panel = document.getElementById("creativity-panel");
+  const trigger = document.getElementById("creativity-trigger");
+  const close = document.getElementById("creativity-close");
+  const particleLayer = document.getElementById("particle-layer");
+  const effects = {
+    floating: document.getElementById("effect-floating"),
+    glow: document.getElementById("effect-glow"),
+    tilt: document.getElementById("effect-tilt"),
+    particles: document.getElementById("effect-particles"),
+  };
+  const saved = JSON.parse(localStorage.getItem("part1-creativity") || "{}");
+  const state = {
+    preset: saved.preset || "editorial",
+    floating: saved.floating !== false,
+    glow: saved.glow === true,
+    tilt: saved.tilt === true,
+    particles: saved.particles === true,
+  };
+
+  function save() {
+    localStorage.setItem("part1-creativity", JSON.stringify(state));
+  }
+
+  function apply() {
+    document.body.dataset.preset = state.preset;
+    Object.entries(effects).forEach(([name, input]) => {
+      input.checked = state[name];
+      document.body.classList.toggle(`creative-${name}`, state[name]);
+    });
+    document.querySelectorAll("[data-preset]").forEach((button) =>
+      button.classList.toggle("is-active", button.dataset.preset === state.preset)
+    );
+    particleLayer.innerHTML = state.particles
+      ? Array.from({ length: 14 }, (_, index) => `<i style="--i:${index}"></i>`).join("")
+      : "";
+    save();
+  }
+
+  function setPanel(open) {
+    panel.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+    if (open) close.focus();
+  }
+
+  trigger.addEventListener("click", () => setPanel(panel.hidden));
+  close.addEventListener("click", () => setPanel(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) setPanel(false);
+  });
+  Object.entries(effects).forEach(([name, input]) => {
+    input.addEventListener("change", () => {
+      state[name] = input.checked;
+      apply();
+    });
+  });
+  document.querySelectorAll("[data-preset]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.preset = button.dataset.preset;
+      apply();
+    });
+  });
+  document.getElementById("creativity-reset").addEventListener("click", () => {
+    state.preset = "editorial";
+    state.floating = true;
+    state.glow = false;
+    state.tilt = false;
+    state.particles = false;
+    apply();
+  });
+  apply();
+}
+
+setupCreativity();
 main().catch((error) => {
   console.error(error);
   document.getElementById("rows").innerHTML =

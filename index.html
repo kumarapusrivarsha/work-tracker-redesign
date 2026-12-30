@@ -11,6 +11,36 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button class="creativity-trigger" id="creativity-trigger" type="button" aria-expanded="false" aria-controls="creativity-panel">
+    <span aria-hidden="true">✦</span> Creativity
+  </button>
+  <aside class="creativity-panel" id="creativity-panel" aria-label="Creativity options" hidden>
+    <div class="creativity-head">
+      <div>
+        <p class="eyebrow">Make it yours</p>
+        <h2>Creativity options</h2>
+      </div>
+      <button id="creativity-close" type="button" aria-label="Close creativity options">×</button>
+    </div>
+    <fieldset>
+      <legend>Effects</legend>
+      <label><input id="effect-floating" type="checkbox" checked> Floating text</label>
+      <label><input id="effect-glow" type="checkbox"> Soft glow</label>
+      <label><input id="effect-tilt" type="checkbox"> Card tilt</label>
+      <label><input id="effect-particles" type="checkbox"> Ambient particles</label>
+    </fieldset>
+    <fieldset>
+      <legend>Visual preset</legend>
+      <div class="preset-grid">
+        <button type="button" data-preset="editorial" class="is-active">Editorial</button>
+        <button type="button" data-preset="playful">Playful</button>
+        <button type="button" data-preset="minimal">Minimal</button>
+        <button type="button" data-preset="neon">Neon</button>
+      </div>
+    </fieldset>
+    <button id="creativity-reset" type="button" class="creativity-reset">Reset to default</button>
+  </aside>
+  <div id="particle-layer" aria-hidden="true"></div>
   <aside class="sidebar">
     <div class="brand">Workspace</div>
     <nav aria-label="Production navigation">
