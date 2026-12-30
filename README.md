@@ -6,7 +6,25 @@ This repo is a working copy of one screen from a production studio's work tracke
 
 All names, clients and brands in this repo are made up.
 
-## Your task
+## 3 questions at 10 am
+
+1. **What is late?** The red Late card shows open work whose due date is before today.
+2. **What is blocked?** The amber Blocked card shows open work with a blocked status.
+3. **What is due today?** The dark Due today card shows open work due on the current date.
+
+Each answer is visible in the top attention row and is a one-click filter. The list then shows the matching jobs.
+
+## What changed and why
+
+- **Removed:** Dead sidebar client links that did nothing. Client filtering now lives in the working filter bar.
+- **Grouped:** Late, blocked and due-today work into three attention cards. These are the three questions a production manager asks at 10 am; done work is excluded from them.
+- **Moved:** The attention cards moved above the full list, and client/status/priority/search filters moved beside the list. This puts the urgent answer before the 50-job table.
+- **Kept:** Every original field remains in the table, including ID, title, client, brand, type, status, priority, owners and due date.
+- **Why:** The original table gave every job equal visual weight. The redesign gives the three urgent groups a fast scan path while preserving the complete data for detailed work.
+
+## AI use
+
+AI tools were used to audit the starter against the brief, identify missing requirements, and generate/refactor the HTML, CSS, JavaScript and README changes. The data behavior and final requirement checks were reviewed manually.
 
 **1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
 
