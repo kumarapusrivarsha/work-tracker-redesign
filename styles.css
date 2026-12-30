@@ -596,6 +596,78 @@ body.creative-floating .work-table td:focus-within .cell-text {
 .empty-state strong { color: var(--ink); font: 22px var(--serif); }
 .table-wrap { overflow-x: auto; }
 .mobile-dock { display: none; }
+.status-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(170px, 1fr));
+  gap: 10px;
+  align-items: start;
+  margin-top: 10px;
+}
+.status-board[hidden], .table-wrap[hidden] { display: none; }
+.status-grid {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--sidebar);
+}
+.status-grid > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--page);
+}
+.status-grid > header strong {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sidebar);
+  font-size: 11px;
+}
+.status-grid-items {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+}
+.status-item {
+  padding: 11px;
+  border: 1px solid var(--rule);
+  background: var(--page);
+  box-shadow: 0 3px 10px rgba(35, 33, 28, .04);
+}
+.status-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.status-item h3 {
+  margin: 9px 0 5px;
+  font: 500 14px/1.25 var(--sans);
+}
+.status-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+.status-item-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 10px;
+}
+.status-grid-empty {
+  padding: 20px 8px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
 
 
 /* Mobile Responsive Design */
@@ -686,6 +758,12 @@ body.creative-floating .work-table td:focus-within .cell-text {
     background: rgba(235, 231, 217, .94);
     box-shadow: 0 12px 30px rgba(35, 33, 28, .18);
     backdrop-filter: blur(10px);
+  }
+  .status-board {
+    grid-template-columns: 1fr;
+  }
+  .status-grid-items {
+    grid-template-columns: 1fr;
   }
   .mobile-dock button {
     min-height: 42px;
