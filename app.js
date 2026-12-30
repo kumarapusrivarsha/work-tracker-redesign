@@ -51,6 +51,8 @@ async function main() {
   const clients = [...new Set(data.items.map((i) => i.client))].sort();
   const activeClients = [...new Set(items.map((i) => i.client))];
   document.getElementById("subtitle").textContent = `${items.length} items across ${activeClients.length} clients`;
+  document.getElementById("today-badge").textContent =
+    `Work date · ${new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${today}T12:00:00`))}`;
   document.getElementById("client-filter").innerHTML =
     `<option value="">All clients</option>` +
     clients

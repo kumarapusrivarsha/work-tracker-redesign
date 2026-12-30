@@ -24,6 +24,7 @@ body {
   background: var(--page);
   color: var(--ink);
   font: 13px/1.4 var(--sans);
+  background-image: radial-gradient(circle at 72% 0%, rgba(184, 116, 47, .07), transparent 28%);
 }
 
 /* Sidebar */
@@ -80,6 +81,17 @@ h1 {
   font: italic 16px var(--serif);
   color: var(--ink-soft);
 }
+.today-badge {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  background: var(--sidebar);
+  color: var(--ink-soft);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
 .state-switcher {
   display: flex;
   gap: 8px;
@@ -95,20 +107,32 @@ h1 {
   gap: 18px;
   align-items: end;
   margin-bottom: 22px;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(184, 116, 47, .07), transparent 55%);
+  border: 1px solid var(--rule);
 }
 .attention h2 {
   margin: 6px 0 0;
   font: 400 24px/1.1 var(--serif);
 }
+.attention .eyebrow { color: var(--accent); }
 .page-head {
   border-bottom: 3px double var(--rule);
   margin-bottom: 18px;
+  position: relative;
 }
 
 /* Table */
 .work-table {
   width: 100%;
   border-collapse: collapse;
+}
+.work-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--page);
+  box-shadow: 0 1px 0 var(--rule);
 }
 .work-table th {
   text-align: left;
@@ -124,6 +148,15 @@ h1 {
   border-bottom: 1px solid var(--rule);
   white-space: nowrap;
   vertical-align: middle;
+}
+.work-table tbody tr {
+  transition: background .12s ease;
+}
+.work-table tbody tr:hover {
+  background: rgba(184, 116, 47, .055);
+}
+.work-table tbody tr:has(.due.is-overdue) {
+  box-shadow: inset 3px 0 0 var(--overdue);
 }
 .work-table td.title { white-space: normal; padding-right: 24px; }
 
@@ -141,6 +174,8 @@ h1 {
   text-transform: uppercase;
   color: var(--accent);
 }
+.status.blocked { color: var(--accent); }
+.status.client_review { color: var(--ink-soft); }
 .status::before {
   content: "";
   width: 7px;
@@ -201,12 +236,21 @@ h1 {
   border: 1px solid var(--rule);
   border-left: 4px solid var(--overdue);
   cursor: pointer;
+  box-shadow: 0 4px 14px rgba(35, 33, 28, .04);
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  background: var(--page);
 }
 
 .card strong {
   display: block;
   font: 32px var(--serif);
 }
+.card[data-name="Late"] strong { color: var(--overdue); }
+.card[data-name="Blocked"] strong { color: var(--accent); }
+.card[data-name="Due today"] strong { color: var(--ink); }
 .card span { display: block; margin-top: 3px; }
 
 .card[data-name="Blocked"] {
@@ -220,6 +264,7 @@ h1 {
 .card.is-selected {
   background: var(--page);
   border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 .filters {
   display: grid;
@@ -230,6 +275,7 @@ h1 {
   background: var(--sidebar);
   border: 1px solid var(--rule);
   margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(35, 33, 28, .04);
 }
 .filters label {
   display: grid;
@@ -246,6 +292,11 @@ h1 {
   color: var(--ink);
   padding: 7px 9px;
   font: 13px var(--sans);
+  outline: none;
+}
+.filters input:focus, .filters select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(184, 116, 47, .15);
 }
 #clear-filters, #show-all { cursor: pointer; }
 .results-bar {
@@ -274,9 +325,14 @@ h1 {
   .sidebar { display: none; }
   .main { padding: 20px 16px; }
   h1 { font-size: 32px; }
+  .today-badge {
+    position: static;
+    display: inline-block;
+    margin: 12px 0 18px;
+  }
   .cards { gap: 8px; }
   .card { min-width: 0; padding: 10px; }
-  .attention { display: block; }
+  .attention { display: block; padding: 14px; }
   .attention h2 { margin-bottom: 14px; }
   .filters { grid-template-columns: 1fr 1fr; }
   .filters label:first-child { grid-column: 1 / -1; }
@@ -291,6 +347,13 @@ h1 {
     gap: 4px 10px;
     padding: 12px 0;
     border-bottom: 1px solid var(--rule);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 14px;
+    background: var(--sidebar);
+  }
+  .work-table tbody tr:has(.due.is-overdue) {
+    box-shadow: inset 3px 0 0 var(--overdue);
   }
   .work-table td { padding: 0; border: 0; }
   .work-table td.title { order: -1; width: 100%; padding: 0; font-size: 15px; }
