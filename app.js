@@ -22,15 +22,15 @@ function renderRow(item, today) {
   const overdue = !done && item.due < today;
   return `
     <tr class="${done ? "is-done" : ""}">
-      <td class="id">${escapeHtml(item.id)}</td>
+      <td class="id" data-label="ID">${escapeHtml(item.id)}</td>
       <td class="title">${escapeHtml(item.title)}</td>
-      <td class="client">${escapeHtml(item.client)}</td>
-      <td class="brand-cell">${escapeHtml(item.brand)}</td>
-      <td class="type">${escapeHtml(item.type)}</td>
-      <td><span class="status ${item.status === "todo" ? "todo" : done ? "done" : ""}">${STATUS_LABELS[item.status]}</span></td>
-      <td><span class="priority ${item.priority}">${escapeHtml(item.priority)}</span></td>
-      <td class="owners">${item.owners.map(escapeHtml).join(" · ")}</td>
-      <td class="due ${overdue ? "is-overdue" : ""}">${formatDue(item.due)}</td>
+      <td class="client" data-label="Client">${escapeHtml(item.client)}</td>
+      <td class="brand-cell" data-label="Brand">${escapeHtml(item.brand)}</td>
+      <td class="type" data-label="Type">${escapeHtml(item.type)}</td>
+      <td class="status-cell" data-label="Status"><span class="status ${item.status}">${STATUS_LABELS[item.status]}</span></td>
+      <td class="priority-cell" data-label="Priority"><span class="priority ${item.priority}">${escapeHtml(item.priority)}</span></td>
+      <td class="owners" data-label="Owners">${item.owners.map(escapeHtml).join(" · ")}</td>
+      <td class="due ${overdue ? "is-overdue" : ""}" data-label="Due">${formatDue(item.due)}</td>
     </tr>`;
 }
 
@@ -85,7 +85,7 @@ async function main() {
     };
     document.getElementById("cards").innerHTML = Object.entries(visibleGroups)
       .map(([name, list]) => `
-        <button class="card ${selected === name ? "is-selected" : ""}" data-name="${name}">
+        <button class="card ${selected === name ? "is-selected" : ""}" data-name="${name}" aria-pressed="${selected === name}" aria-label="${name}: ${list.length} items">
           <strong>${list.length}</strong>
           <span>${name}</span>
         </button>`)
@@ -131,4 +131,9 @@ async function main() {
   render();
 }
 
-main();
+main().catch((error) => {
+  console.error(error);
+  document.getElementById("rows").innerHTML =
+    `<tr><td colspan="9"><div class="empty-state error-state"><strong>Work could not be loaded</strong><span>Check the local server and refresh the page.</span></div></td></tr>`;
+  document.getElementById("result-count").textContent = "Data load error";
+});
