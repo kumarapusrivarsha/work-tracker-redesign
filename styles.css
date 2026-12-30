@@ -17,6 +17,18 @@
 
 * { box-sizing: border-box; }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--page);
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+
 body {
   margin: 0;
   display: flex;
@@ -57,6 +69,16 @@ body {
   font-size: 13px;
 }
 .nav-link.is-active { color: var(--ink); }
+.nav-link.is-active::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 7px;
+  background: var(--accent);
+  vertical-align: middle;
+  transform: rotate(45deg);
+}
 
 /* Page */
 .main {
@@ -298,6 +320,13 @@ h1 {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(184, 116, 47, .15);
 }
+.filters input:focus-visible, .filters select:focus-visible,
+#clear-filters:focus-visible, #show-all:focus-visible,
+.card:focus-visible, .state-switcher a:focus-visible,
+.nav-link:focus-visible, .skip-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
 #clear-filters, #show-all { cursor: pointer; }
 .results-bar {
   display: flex;
@@ -356,8 +385,39 @@ h1 {
     box-shadow: inset 3px 0 0 var(--overdue);
   }
   .work-table td { padding: 0; border: 0; }
+  .work-table td[data-label] {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .work-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
   .work-table td.title { order: -1; width: 100%; padding: 0; font-size: 15px; }
-  .work-table td.due { margin-left: auto; }
+  .work-table td.due { margin-left: auto; text-align: left; }
+  .work-table td.status-cell, .work-table td.priority-cell {
+    min-width: 72px;
+  }
+  .card, #clear-filters, #show-all {
+    min-height: 44px;
+  }
+  .filters input, .filters select {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* Dark theme */

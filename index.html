@@ -10,11 +10,12 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <aside class="sidebar">
     <div class="brand">Workspace</div>
-    <nav>
+    <nav aria-label="Production navigation">
       <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
+      <a class="nav-link is-active" href="#" aria-current="page">All work</a>
       <a class="nav-link" href="#">Shoots</a>
       <a class="nav-link" href="#">Post</a>
       <a class="nav-link" href="#">Deliveries</a>
@@ -25,7 +26,7 @@
     </nav>
   </aside>
 
-  <main class="main">
+  <main class="main" id="main-content">
     <header class="page-head">
       <p class="eyebrow">Production</p>
       <h1>All work</h1>
@@ -66,7 +67,7 @@
       <button id="clear-filters" type="button">Clear filters</button>
     </section>
     <div class="results-bar">
-      <p id="result-count"></p>
+      <p id="result-count" aria-live="polite"></p>
       <button id="show-all" type="button" hidden>Show all work</button>
     </div>
 
