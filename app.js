@@ -36,7 +36,12 @@ function renderRow(item, today) {
 
 async function main() {
   const res = await fetch("data/work-items.json");
-  const { today, items } = await res.json();
+const data = await res.json();
+const today = data.today;
+const state = new URLSearchParams(location.search).get("state");
+let items = data.items;
+if (state === "empty") items = [];
+if (state === "5x") items = Array(5).fill(data.items).flat();
 
   const clients = [...new Set(items.map((i) => i.client))];
   document.getElementById("subtitle").textContent = `${items.length} items across ${clients.length} clients`;
@@ -60,7 +65,9 @@ async function main() {
         </button>`)
       .join("");
     const shown = selected ? groups[selected] : items;
-    document.getElementById("rows").innerHTML = shown.map((i) => renderRow(i, today)).join("");
+    document.getElementById("rows").innerHTML =
+  shown.map((i) => renderRow(i, today)).join("") ||
+  `<tr><td colspan="9">No work here. New jobs will show up in this list.</td></tr>`;
   }
 
   document.getElementById("cards").addEventListener("click", (e) => {

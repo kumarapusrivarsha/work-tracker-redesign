@@ -244,3 +244,4 @@ h1 {
     --overdue: #ff7a6b;
   }
 }
+.states a { color: var(--ink); }
