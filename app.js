@@ -128,12 +128,7 @@ async function main() {
       document.getElementById("status-filter").value !== "" ||
       document.getElementById("priority-filter").value !== "";
     const fiveXDemo = state === "5x";
-    const fiveXFilterTouched =
-      fiveXDemo &&
-      (document.getElementById("client-filter").dataset.touched === "true" ||
-        document.getElementById("status-filter").dataset.touched === "true" ||
-        document.getElementById("priority-filter").dataset.touched === "true");
-    const boardMode = selected !== null || normalDemo || filterActive || fiveXFilterTouched;
+    const boardMode = selected !== null || normalDemo || fiveXDemo || filterActive;
     board.hidden = !boardMode;
     tableWrap.hidden = boardMode;
     if (boardMode) {
@@ -165,27 +160,15 @@ async function main() {
 
   ["search", "client-filter", "status-filter", "priority-filter"].forEach((id) =>
     document.getElementById(id).addEventListener(id === "search" ? "input" : "change", () => {
-      if (id !== "search") document.getElementById(id).dataset.touched = "true";
       selected = null;
       render();
     })
   );
-  ["client-filter", "status-filter", "priority-filter"].forEach((id) => {
-    document.getElementById(id).addEventListener("pointerdown", () => {
-      if (state === "5x") {
-        document.getElementById(id).dataset.touched = "true";
-        render();
-      }
-    });
-  });
   document.getElementById("clear-filters").addEventListener("click", () => {
     document.getElementById("search").value = "";
     document.getElementById("client-filter").value = "";
     document.getElementById("status-filter").value = "";
     document.getElementById("priority-filter").value = "";
-    ["client-filter", "status-filter", "priority-filter"].forEach((id) =>
-      delete document.getElementById(id).dataset.touched
-    );
     selected = null;
     render();
   });
