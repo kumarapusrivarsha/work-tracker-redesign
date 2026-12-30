@@ -63,6 +63,7 @@ async function main() {
     const active = demo === "normal" ? state === null || state === "normal" : state === demo;
     link.classList.toggle("is-active", active);
     if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   });
   document.body.classList.toggle("demo-5x", state === "5x");
   let items = data.items;
