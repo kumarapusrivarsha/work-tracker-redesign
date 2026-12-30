@@ -121,9 +121,11 @@ async function main() {
     document.getElementById("show-all").hidden = selected === null;
     const board = document.getElementById("status-board");
     const tableWrap = document.getElementById("table-wrap");
-    board.hidden = selected === null;
-    tableWrap.hidden = selected !== null;
-    if (selected) {
+    const clientSelected = document.getElementById("client-filter").value !== "";
+    const boardMode = selected !== null || clientSelected;
+    board.hidden = !boardMode;
+    tableWrap.hidden = boardMode;
+    if (boardMode) {
       const statuses = ["todo", "in_progress", "client_review", "blocked", "done"];
       board.innerHTML = statuses.map((status) => {
         const statusItems = shown.filter((item) => item.status === status);
