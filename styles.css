@@ -17,6 +17,24 @@
 
 * { box-sizing: border-box; }
 
+h1, h2, h3, p, a, button, label, span, strong {
+  transition: transform .16s ease, text-shadow .16s ease, color .16s ease;
+}
+h1:hover, h2:hover, h3:hover, p:hover, a:hover, button:hover,
+label:hover, span:hover, strong:hover,
+h1:focus-visible, h2:focus-visible, h3:focus-visible,
+p:focus-visible, a:focus-visible, button:focus-visible,
+label:focus-visible, span:focus-visible, strong:focus-visible {
+  transform: translateY(-2px);
+  text-shadow: 0 5px 12px rgba(35, 33, 28, .14);
+}
+h1, h2, h3, p, label, span, strong, a {
+  transform-origin: left center;
+}
+span, strong, a {
+  display: inline-block;
+}
+
 .skip-link {
   position: fixed;
   top: 8px;
@@ -223,6 +241,15 @@ h1 {
   box-shadow: inset 3px 0 0 var(--overdue);
 }
 .work-table td.title { white-space: normal; padding-right: 24px; }
+.cell-text {
+  display: inline-block;
+  transition: transform .16s ease, text-shadow .16s ease;
+}
+.work-table td:hover .cell-text,
+.work-table td:focus-within .cell-text {
+  transform: translateY(-2px);
+  text-shadow: 0 5px 12px rgba(35, 33, 28, .14);
+}
 
 .id { font: 10.5px var(--mono); color: var(--faint); }
 .title { font-size: 13px; color: var(--ink); }
@@ -338,6 +365,11 @@ h1 {
 .card:hover span::after, .card.is-selected span::after {
   opacity: 1;
   transform: translateX(0);
+}
+.card:hover strong, .card:focus-visible strong,
+.card:hover span, .card:focus-visible span {
+  transform: translateY(-3px);
+  text-shadow: 0 5px 12px rgba(35, 33, 28, .16);
 }
 
 .card[data-name="Blocked"] {
