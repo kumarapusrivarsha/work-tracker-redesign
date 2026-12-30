@@ -201,6 +201,31 @@ body.demo-5x .work-table td:focus-within .cell-text {
   transform: none;
   text-shadow: none;
 }
+body.demo-5x h1:hover,
+body.demo-5x h2:hover,
+body.demo-5x h3:hover,
+body.demo-5x p:hover,
+body.demo-5x .card strong:hover,
+body.demo-5x .card span:hover,
+body.demo-5x .status-grid > header .status:hover,
+body.demo-5x .status-item h3:hover,
+body.demo-5x .status-item p:hover,
+body.demo-5x h1:focus-visible,
+body.demo-5x h2:focus-visible,
+body.demo-5x h3:focus-visible,
+body.demo-5x .card:focus-visible strong,
+body.demo-5x .card:focus-visible span,
+body.demo-5x .status-grid:focus-visible > header .status,
+body.demo-5x .status-item h3:focus-visible,
+body.demo-5x .status-item p:focus-visible {
+  transform: translateY(-2px);
+  text-shadow: 0 5px 12px rgba(35, 33, 28, .14);
+  transition: transform .16s ease, text-shadow .16s ease;
+}
+body.demo-5x .status-grid > header .status:hover,
+body.demo-5x .status-grid:focus-visible > header .status {
+  transform: translateY(-2px) scale(1.03);
+}
 body.demo-5x .status-grid:hover,
 body.demo-5x .status-grid:focus-visible,
 body.demo-5x .status-item:hover,
