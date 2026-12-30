@@ -1045,3 +1045,30 @@ body.creative-floating .work-table td:focus-within .cell-text {
     background: rgba(35, 34, 30, .94);
   }
 }
+
+/* 5x safe floating text: visible lift without moving tiny spans or grid geometry. */
+body.demo-5x h1:hover,
+body.demo-5x h2:hover,
+body.demo-5x h3:hover,
+body.demo-5x p:hover,
+body.demo-5x .card strong:hover,
+body.demo-5x .card span:hover,
+body.demo-5x .status-grid > header .status:hover,
+body.demo-5x .status-item h3:hover,
+body.demo-5x .status-item p:hover,
+body.demo-5x h1:focus-visible,
+body.demo-5x h2:focus-visible,
+body.demo-5x h3:focus-visible,
+body.demo-5x .card:focus-visible strong,
+body.demo-5x .card:focus-visible span,
+body.demo-5x .status-grid:focus-visible > header .status,
+body.demo-5x .status-item h3:focus-visible,
+body.demo-5x .status-item p:focus-visible {
+  transform: translateY(-5px);
+  text-shadow: 0 8px 16px rgba(35, 33, 28, .24);
+  transition: transform .16s ease, text-shadow .16s ease;
+}
+body.demo-5x .status-grid > header .status:hover,
+body.demo-5x .status-grid:focus-visible > header .status {
+  transform: translateY(-5px) scale(1.04);
+}
