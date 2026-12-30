@@ -200,3 +200,47 @@ h1 {
   background: var(--page);
   border-color: var(--ink);
 }
+
+
+/* Mobile Responsive Design */
+
+/* Phone layout */
+@media (max-width: 768px) {
+  body { display: block; }
+  .sidebar { display: none; }
+  .main { padding: 20px 16px; }
+  h1 { font-size: 32px; }
+  .cards { gap: 8px; }
+  .card { min-width: 0; padding: 10px; }
+
+  .work-table, .work-table tbody { display: block; }
+  .work-table thead { display: none; }
+  .work-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .work-table td { padding: 0; border: 0; }
+  .work-table td.title { order: -1; width: 100%; padding: 0; font-size: 15px; }
+  .work-table td.due { margin-left: auto; }
+}
+
+/* Dark theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #191815;
+    --sidebar: #23221e;
+    --rule: #3a382f;
+    --ink: #f0ede2;
+    --ink-soft: #c4c0b2;
+    --muted: #9b968a;
+    --faint: #6f6b60;
+    --accent: #e09a52;
+    --done: #8fb377;
+    --overdue: #ff7a6b;
+  }
+}
