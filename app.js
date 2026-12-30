@@ -58,6 +58,12 @@ async function main() {
   const today = data.today;
   const state = new URLSearchParams(location.search).get("state");
   document.body.classList.toggle("demo-5x", state === "5x");
+  document.querySelectorAll("[data-demo]").forEach((link) => {
+    const demo = link.dataset.demo;
+    const active = demo === "normal" ? state === null || state === "normal" : state === demo;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", "page");
+  });
   document.body.classList.toggle("demo-5x", state === "5x");
   let items = data.items;
   if (state === "empty") items = [];
@@ -70,6 +76,28 @@ async function main() {
   const clients = [...new Set(data.items.map((i) => i.client))].sort();
   const activeClients = [...new Set(items.map((i) => i.client))];
   document.getElementById("subtitle").textContent = `${items.length} items across ${activeClients.length} clients`;
+  const doneCount = items.filter((item) => item.status === "done").length;
+  const openCount = items.length - doneCount;
+  const percent = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+  document.getElementById("progress-percent").textContent = `${percent}%`;
+  document.getElementById("progress-fill").style.width = `${percent}%`;
+  document.getElementById("progress-done").textContent = doneCount;
+  document.getElementById("progress-open").textContent = openCount;
+  document.getElementById("progress-total").textContent = items.length;
+  document.getElementById("progress-summary").textContent =
+    items.length ? `${doneCount} of ${items.length} jobs completed across ${activeClients.length} clients` : "No work data in this demo";
+  const statusCounts = {
+    todo: items.filter((item) => item.status === "todo").length,
+    in_progress: items.filter((item) => item.status === "in_progress").length,
+    client_review: items.filter((item) => item.status === "client_review").length,
+    blocked: items.filter((item) => item.status === "blocked").length,
+    done: doneCount,
+  };
+  document.getElementById("progress-segments").innerHTML = Object.entries(statusCounts)
+    .map(([status, count]) => `
+      <span class="segment-${status}" style="--segment:${items.length ? (count / items.length) * 100 : 0}%">
+        <i></i><b>${STATUS_LABELS[status]}</b><em>${count}</em>
+      </span>`).join("");
   document.getElementById("today-badge").textContent =
     `Work date · ${new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${today}T12:00:00`))}`;
   document.getElementById("client-filter").innerHTML =

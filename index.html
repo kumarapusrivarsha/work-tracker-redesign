@@ -40,12 +40,32 @@
       <span id="pulse-summary"></span>
       <span class="pulse-key">Late <i></i> Blocked <i></i> Due today</span>
     </div>
-    <div class="state-switcher" aria-label="Demo states">
-      <span>Demo:</span>
-      <a href="?">Normal</a>
-      <a href="?state=empty">Empty</a>
-      <a href="?state=5x">5x data</a>
+    <div class="demo-switcher" aria-label="Demo states">
+      <span class="demo-label">Demo view</span>
+      <div class="demo-options">
+        <a href="?" data-demo="normal"><i></i><span>Normal</span><small>50 jobs</small></a>
+        <a href="?state=empty" data-demo="empty"><i></i><span>Empty</span><small>No data</small></a>
+        <a href="?state=5x" data-demo="5x"><i></i><span>5x data</span><small>250 jobs</small></a>
+      </div>
     </div>
+    <section class="progress-tracker" aria-labelledby="progress-title">
+      <div class="progress-copy">
+        <p class="eyebrow">High-level progress</p>
+        <h2 id="progress-title"><span id="progress-percent">0%</span> complete</h2>
+        <p id="progress-summary">Loading work progress…</p>
+      </div>
+      <div class="progress-main">
+        <div class="progress-track" aria-hidden="true">
+          <span id="progress-fill"></span>
+        </div>
+        <div class="progress-stats">
+          <span><strong id="progress-done">0</strong> done</span>
+          <span><strong id="progress-open">0</strong> open</span>
+          <span><strong id="progress-total">0</strong> total</span>
+        </div>
+        <div class="progress-segments" id="progress-segments"></div>
+      </div>
+    </section>
     <section class="attention" aria-labelledby="attention-title">
       <div>
         <p class="eyebrow">At 10 am · Start here</p>
