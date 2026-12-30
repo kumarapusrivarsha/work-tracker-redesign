@@ -90,6 +90,8 @@ async function main() {
           <span>${name}</span>
         </button>`)
       .join("");
+    document.getElementById("pulse-summary").textContent =
+      `${visibleGroups.Late.length} late · ${visibleGroups.Blocked.length} blocked · ${visibleGroups["Due today"].length} due today`;
     const shown = selected ? visibleGroups[selected] : base;
     const emptyMessage = items.length === 0
       ? `<strong>No work data</strong><span>The empty demo has no jobs to show.</span>`
@@ -125,6 +127,16 @@ async function main() {
   });
   document.getElementById("show-all").addEventListener("click", () => {
     selected = null;
+    render();
+  });
+  document.querySelector(".mobile-dock").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const name = button.dataset.dock;
+    selected = name === "All" ? null : name;
+    document.querySelectorAll(".mobile-dock button").forEach((item) =>
+      item.classList.toggle("is-active", item.dataset.dock === name)
+    );
     render();
   });
 
